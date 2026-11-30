@@ -17,6 +17,7 @@ import DashboardHome from "./pages/DashboardHome";
 import JournalPage from "./pages/JournalPage";
 import SupportPage from "./pages/SupportPage";
 import AccountPage from "./pages/AccountPage";
+import ChatPage from "./pages/ChatPage";
 import { AuthProvider } from "./context/AuthContext";
 
 function PublicLanding() {
@@ -48,35 +49,31 @@ export default function App() {
     <AuthProvider>
       <BrowserRouter>
         <Routes>
-          {/* Public Landing */}
           <Route path="/" element={<PublicLanding />} />
 
-          {/* Public Auth */}
           <Route path="/login" element={<Login />} />
           <Route path="/signup" element={<Signup />} />
           <Route path="/create-account" element={<Signup />} />
 
-          {/* Public tools from main (local-first, no account needed) */}
           <Route path="/track-health" element={<MentalHealthTracker />} />
           <Route path="/track_helth" element={<MentalHealthTracker />} />
           <Route path="/notes" element={<Notes />} />
 
-          {/* Authenticated Desktop App with Left Sidebar */}
           <Route element={<ProtectedRoute />}>
             <Route path="/app" element={<AppLayout />}>
               <Route index element={<DashboardHome />} />
+              <Route path="chat" element={<ChatPage />} />
               <Route path="journal" element={<JournalPage />} />
               <Route path="support" element={<SupportPage />} />
               <Route path="account" element={<AccountPage />} />
             </Route>
           </Route>
 
-          {/* Convenient Aliases */}
+          <Route path="/chat" element={<Navigate to="/app/chat" replace />} />
           <Route path="/journal" element={<Navigate to="/app/journal" replace />} />
           <Route path="/dashboard" element={<Navigate to="/app" replace />} />
           <Route path="/help" element={<Navigate to="/app/support" replace />} />
 
-          {/* Catch-all */}
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </BrowserRouter>
